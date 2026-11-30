@@ -93,7 +93,7 @@ Componentes reutilizables (usar estas clases, no crear variantes nuevas sin nece
 | `#nosotros` | Quiénes somos | Dos párrafos, cifras «100 % Casero» y «Sevilla · Tradición», foto del salón |
 | `#carta` | Carta | 4 pestañas: Para abrir el apetito · Del huerto a tu mesa · Para compartir o no · Al fuego. Nota de alérgenos e IVA |
 | `#galeria` | Galería | Carrusel de 8 fotos con flechas, puntos, contador, gesto táctil, teclado y visor ampliado |
-| `#eventos` | Eventos y celebraciones | 4 tarjetas (I–IV) y bloque «¿Tienes un evento especial?» con enlace a WhatsApp. La tarjeta III (Eventos corporativos) y la IV (Comuniones y bautizos) abren su ventana de menús |
+| `#eventos` | Eventos y celebraciones | 3 tarjetas (I–III) en rejilla de 3 columnas (2 ≤900px, con la impar a todo el ancho; 1 ≤600px) y bloque «¿Tienes un evento especial?» con enlace a WhatsApp. La tarjeta I es «Cumpleaños y reuniones familiares»; la II (Eventos corporativos y celebraciones privadas) y la III (Comuniones y bautizos) abren su ventana de menús |
 | `#reservas` | Reservas | Formulario (nombre, comensales, fecha, hora, notas) que abre WhatsApp con el mensaje; enlaces a teléfono y WhatsApp |
 | `#contacto` | Contacto | Dirección, teléfono, horarios, redes, mapa de Google |
 | — | Pie | Logo, enlaces de sección, datos y «Hecho con amor en Andalucía» |
@@ -141,5 +141,5 @@ mau-loa-web/
 - **Dominio (aún no contratado):** la web se publica en GitHub Pages (repositorio `Paqui301089/mauloa`, rama `main`, raíz) en https://paqui301089.github.io/mauloa/, y esa URL se usa de forma provisional. Cuando exista el dominio propio, buscar el marcador `DOMINIO` y sustituir la URL en `index.html` (canonical, `og:url`, `og:image`, `url` e `image` del JSON-LD), `robots.txt` y `sitemap.xml`. La web se sirve en el subdirectorio `/mauloa/`: todas las rutas internas deben ser **relativas** (`assets/…`, nunca `/assets/…`).
 - **Carta:** el contenido actual es provisional; no modificarlo salvo petición expresa.
 - **Menú personalizado:** falta definir qué hace el botón (buscar `TODO` en `index.html` y `js/main.js`).
-- **Eventos:** las tarjetas I y II aún no abren ventana.
+- **Eventos:** la tarjeta I (Cumpleaños y reuniones familiares) aún no abre ventana.
 - **Comuniones:** «Salmorejo de remolacha con roque» (Cóctel) se mantiene literal a petición de Arturo.

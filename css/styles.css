@@ -422,7 +422,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
 
 /* 10. Eventos
    ========================================================================== */
-.events { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 60px; }
+.events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 60px; }
 .event-card {
   background: rgba(201, 149, 106, 0.04); border: 1px solid rgba(201, 149, 106, 0.12);
   padding: 52px 32px; text-align: center; transition: background 0.3s;
@@ -813,6 +813,7 @@ select.field__input { background: var(--c-white); cursor: pointer; }
   .carousel { --slide-h: 480px; }
   .carousel__slide--brand .fit-contain { padding: 48px; }
   .events { grid-template-columns: repeat(2, 1fr); }
+  .event-card:last-child:nth-child(odd) { grid-column: 1 / -1; } /* la tarjeta impar ocupa toda la fila: sin huecos */
   .js .menu-switch {
     display: flex; justify-content: center; margin: 0 auto clamp(12px, 2.4vh, 24px);
     border-bottom: 1px solid var(--gold-a15); width: 100%; max-width: 480px;
