@@ -264,8 +264,19 @@
   /* ---------- Selector de menús (patrón ARIA tabs) ----------
    * En pantallas ≤900px se muestra un menú cada vez (.is-active) para que no haya scroll;
    * se cambia con las pestañas, con las flechas del teclado o deslizando el dedo.
-   * En escritorio las pestañas se ocultan por CSS y se ven todos los menús. */
+   * En escritorio las pestañas se ocultan por CSS y se ven todos los menús.
+   * Las pestañas principales (.menu-switch--groups) se ven siempre y pueden contener
+   * selectores anidados: un deslizamiento lo atiende solo el selector visible más interno. */
   function initMenuSwitch() {
+    const areas = new Map(); // zona deslizable → selector (lista de pestañas) que la controla
+    const swipeOwner = (target) => {
+      for (let node = target; node; node = node.parentElement) {
+        const list = areas.get(node);
+        if (list && list.getClientRects().length) return node;
+      }
+      return null;
+    };
+
     $$('.menu-switch').forEach((list) => {
       const tabs = $$('[role="tab"]', list);
       const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
@@ -293,8 +304,11 @@
 
       // Deslizamiento táctil entre menús
       const area = panels[0].parentElement;
+      areas.set(area, list);
       let startX = null;
-      area.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      area.addEventListener('touchstart', (e) => {
+        startX = swipeOwner(e.target) === area ? e.touches[0].clientX : null;
+      }, { passive: true });
       area.addEventListener('touchend', (e) => {
         if (startX === null) return;
         const dx = e.changedTouches[0].clientX - startX;

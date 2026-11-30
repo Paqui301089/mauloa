@@ -9,7 +9,7 @@ HTML, CSS y JavaScript sin dependencias ni proceso de compilación.
 mau-loa-web/
 ├── index.html            Página única, semántica (header, main, section, footer)
 ├── css/styles.css        Estilos con variables de diseño y responsive
-├── js/main.js            Cabecera, menú móvil, pestañas, carrusel, visor y reservas
+├── js/main.js            Cabecera, menú móvil, pestañas, carrusel, visor, menús de eventos y reservas
 ├── assets/
 │   ├── img/              Imágenes usadas (WebP + JPG de respaldo, versiones de 640 px)
 │   ├── icons/            Favicon, icono Apple y PWA

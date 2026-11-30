@@ -394,10 +394,13 @@
             <p class="event-card__desc">Reuniones de empresa en un ambiente diferente y sofisticado</p>
             <span class="event-card__more" aria-hidden="true">Ver menús</span>
           </li>
-          <li class="event-card">
+          <li class="event-card event-card--action">
             <span class="event-card__num" aria-hidden="true">IV</span>
-            <h3 class="event-card__title">Comuniones y bautizos</h3>
+            <h3 class="event-card__title">
+              <button type="button" class="event-card__trigger" data-dialog="menus-comuniones" aria-haspopup="dialog" aria-controls="menus-comuniones">Comuniones y bautizos</button>
+            </h3>
             <p class="event-card__desc">Los primeros grandes momentos de vida merecen el mejor escenario</p>
+            <span class="event-card__more" aria-hidden="true">Ver menús</span>
           </li>
         </ul>
 
@@ -708,6 +711,320 @@
         <div class="modal__actions">
           <button type="button" class="btn btn--primary" data-accion="menu-personalizado" aria-disabled="true" aria-describedby="menu-personalizado-aviso">Menú personalizado</button>
           <p class="modal__hint" id="menu-personalizado-aviso">Próximamente</p>
+        </div>
+
+        <p class="modal__note">Alérgenos disponibles bajo petición</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Pantalla de menús de comuniones · mismo patrón que #menus-corporativos.
+       Tres pestañas siempre visibles (.menu-switch--groups): Menús niños, Menús adultos y Extras.
+       Dentro de cada pestaña, en ≤900px, un .menu-switch muestra un menú (o bloque) cada vez. -->
+  <dialog class="modal modal--grouped" id="menus-comuniones" aria-labelledby="menus-comuniones-title">
+    <div class="modal__panel">
+      <div class="modal__bar">
+        <div class="brand brand--modal" aria-hidden="true">
+          <picture>
+            <source srcset="assets/img/logo-corona.webp" type="image/webp">
+            <img src="assets/img/logo-corona.png" alt="" width="653" height="457" class="brand__logo">
+          </picture>
+          <span class="brand__text">
+            <span class="brand__name">Mau Loa</span>
+            <span class="brand__tagline">Por siempre</span>
+          </span>
+        </div>
+        <button type="button" class="modal__close" data-dialog-close><span class="modal__close-label">Cerrar</span> <span class="modal__close-icon" aria-hidden="true">×</span></button>
+      </div>
+
+      <div class="modal__body">
+        <header class="modal__head">
+          <h2 class="modal__title" id="menus-comuniones-title">Menús de <em>comuniones</em></h2>
+          <span class="divider" aria-hidden="true"></span>
+        </header>
+
+        <!-- Pestañas principales: visibles en todos los tamaños -->
+        <div class="menu-switch menu-switch--groups" role="tablist" aria-label="Tipo de menú">
+          <button type="button" class="menu-switch__tab" role="tab" id="com-ninos-tab" aria-controls="com-ninos">Menús niños</button>
+          <button type="button" class="menu-switch__tab" role="tab" id="com-adultos-tab" aria-controls="com-adultos">Menús adultos</button>
+          <button type="button" class="menu-switch__tab" role="tab" id="com-extras-tab" aria-controls="com-extras">Extras</button>
+        </div>
+
+        <div class="menu-groups">
+          <!-- ===== Menús niños ===== -->
+          <section class="menu-group" id="com-ninos" role="tabpanel" aria-labelledby="com-ninos-tab">
+            <div class="menu-switch" role="tablist" aria-label="Elegir menú de niños">
+              <button type="button" class="menu-switch__tab" role="tab" id="menu-com-nino-1-tab" aria-controls="menu-com-nino-1-card">McDonald's</button>
+              <button type="button" class="menu-switch__tab" role="tab" id="menu-com-nino-2-tab" aria-controls="menu-com-nino-2-card">Buffet</button>
+            </div>
+            <div class="set-menus set-menus--2">
+              <!-- Menú McDonald's niños -->
+              <article class="set-menu" id="menu-com-nino-1-card" role="tabpanel" aria-labelledby="menu-com-nino-1">
+                <h3 class="set-menu__title" id="menu-com-nino-1"><span class="set-menu__label">Menú niños</span> <span class="set-menu__num">McDonald's</span></h3>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Entrantes</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Chicken McBites</li>
+                    <li>McNuggets de pollo</li>
+                  </ul>
+                </section>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Al centro</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Buffet de hamburguesa simple, con queso y patatas fritas</li>
+                  </ul>
+                </section>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Postre</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Tarta o helado</li>
+                  </ul>
+                </section>
+                <footer class="set-menu__foot">
+                  <p class="set-menu__price">29,00 €</p>
+                </footer>
+              </article>
+
+              <!-- Menú Buffet niños -->
+              <article class="set-menu" id="menu-com-nino-2-card" role="tabpanel" aria-labelledby="menu-com-nino-2">
+                <h3 class="set-menu__title" id="menu-com-nino-2"><span class="set-menu__label">Menú niños</span> <span class="set-menu__num">Buffet</span></h3>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Entrantes</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Tortilla de patatas</li>
+                    <li>Croquetas de puchero</li>
+                  </ul>
+                </section>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Al centro</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Buffet de perritos calientes, mini hamburguesas y pizzas</li>
+                  </ul>
+                </section>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Postre</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Tarta o helado</li>
+                  </ul>
+                </section>
+                <footer class="set-menu__foot">
+                  <p class="set-menu__price">29,00 €</p>
+                </footer>
+              </article>
+            </div>
+          </section>
+
+          <!-- ===== Menús adultos ===== -->
+          <section class="menu-group" id="com-adultos" role="tabpanel" aria-labelledby="com-adultos-tab">
+            <div class="menu-switch" role="tablist" aria-label="Elegir menú de adultos">
+              <button type="button" class="menu-switch__tab" role="tab" id="menu-com-1-tab" aria-controls="menu-com-1-card"><span class="menu-switch__prefix">Menú </span>1</button>
+              <button type="button" class="menu-switch__tab" role="tab" id="menu-com-2-tab" aria-controls="menu-com-2-card"><span class="menu-switch__prefix">Menú </span>2</button>
+              <button type="button" class="menu-switch__tab" role="tab" id="menu-com-3-tab" aria-controls="menu-com-3-card"><span class="menu-switch__prefix">Menú </span>3</button>
+              <button type="button" class="menu-switch__tab" role="tab" id="menu-com-4-tab" aria-controls="menu-com-4-card"><span class="menu-switch__prefix">Menú </span>4</button>
+              <button type="button" class="menu-switch__tab" role="tab" id="menu-com-5-tab" aria-controls="menu-com-5-card">Cóctel</button>
+            </div>
+            <div class="set-menus set-menus--5">
+              <!-- Menú 1 · 48,00 € -->
+              <article class="set-menu" id="menu-com-1-card" role="tabpanel" aria-labelledby="menu-com-1">
+                <h3 class="set-menu__title" id="menu-com-1"><span class="set-menu__label">Menú</span> <span class="set-menu__num">1</span></h3>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Entrantes</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Tabla de queso y jamón ibérico</li>
+                    <li>Ensalada de espinacas con queso de cabra y nueces</li>
+                    <li>Pescado frito variado</li>
+                  </ul>
+                </section>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Principal a elegir</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Carrillada al vino tinto con parmentier de patata</li>
+                    <li>Bacalao a baja temperatura con patatas a lo pobre</li>
+                  </ul>
+                </section>
+                <footer class="set-menu__foot">
+                  <p class="set-menu__price">48,00 €</p>
+                </footer>
+              </article>
+
+              <!-- Menú 2 · 50,00 € -->
+              <article class="set-menu" id="menu-com-2-card" role="tabpanel" aria-labelledby="menu-com-2">
+                <h3 class="set-menu__title" id="menu-com-2"><span class="set-menu__label">Menú</span> <span class="set-menu__num">2</span></h3>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Entrantes</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Tabla de queso y jamón ibérico</li>
+                    <li>Ensaladilla de gambas al ajillo</li>
+                    <li>Champiñón tierra y mar con ali-oli</li>
+                  </ul>
+                </section>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Principal a elegir</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Solomillo ibérico al romero con patatas arrugadas</li>
+                    <li>Lomo de atún a la brasa con ensalada</li>
+                  </ul>
+                </section>
+                <footer class="set-menu__foot">
+                  <p class="set-menu__price">50,00 €</p>
+                </footer>
+              </article>
+
+              <!-- Menú 3 · 52,00 € -->
+              <article class="set-menu" id="menu-com-3-card" role="tabpanel" aria-labelledby="menu-com-3">
+                <h3 class="set-menu__title" id="menu-com-3"><span class="set-menu__label">Menú</span> <span class="set-menu__num">3</span></h3>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Entrantes</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Jamón ibérico</li>
+                    <li>Gamba blanca de Huelva</li>
+                    <li>Tosta de presa ibérica con mayonesa de trufa</li>
+                  </ul>
+                </section>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Principal a elegir</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Solomillo de ternera con patatas</li>
+                    <li>Lubina al horno con patatas a lo pobre</li>
+                  </ul>
+                </section>
+                <footer class="set-menu__foot">
+                  <p class="set-menu__price">52,00 €</p>
+                </footer>
+              </article>
+
+              <!-- Menú 4 · 56,00 € -->
+              <article class="set-menu" id="menu-com-4-card" role="tabpanel" aria-labelledby="menu-com-4">
+                <h3 class="set-menu__title" id="menu-com-4"><span class="set-menu__label">Menú</span> <span class="set-menu__num">4</span></h3>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Entrantes</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Jamón ibérico</li>
+                    <li>Gamba blanca de Huelva</li>
+                    <li>Tosta de presa ibérica con mayonesa de trufa</li>
+                    <li>Pescado frito variado</li>
+                  </ul>
+                </section>
+                <section class="set-menu__course">
+                  <h4 class="set-menu__course-title">Principal a elegir</h4>
+                  <ul class="set-menu__dishes">
+                    <li>Solomillo de ternera con patatas</li>
+                    <li>Lubina al horno con patatas a lo pobre</li>
+                  </ul>
+                </section>
+                <footer class="set-menu__foot">
+                  <p class="set-menu__price">56,00 €</p>
+                </footer>
+              </article>
+
+              <!-- Menú cóctel · 56,00 € -->
+              <article class="set-menu" id="menu-com-5-card" role="tabpanel" aria-labelledby="menu-com-5">
+                <h3 class="set-menu__title" id="menu-com-5"><span class="set-menu__label">Menú</span> <span class="set-menu__num">Cóctel</span></h3>
+                <section class="set-menu__course" aria-labelledby="menu-com-5">
+                  <ul class="set-menu__dishes set-menu__dishes--compact">
+                    <li>Salmorejo de remolacha con roque</li>
+                    <li>Chicharrón de Cádiz</li>
+                    <li>Ensaladilla de gambas al ajillo</li>
+                    <li>Gyozas surtidas</li>
+                    <li>Ensalada de espinacas con queso de cabra y nueces</li>
+                    <li>Pollo tikka masala</li>
+                    <li>Tosta de mini chistorra</li>
+                    <li>Surtido de croquetas</li>
+                    <li>Pescado frito variado</li>
+                    <li>Carrillada al vino tinto con parmentier de patata</li>
+                  </ul>
+                </section>
+                <footer class="set-menu__foot">
+                  <p class="set-menu__price">56,00 €</p>
+                </footer>
+              </article>
+            </div>
+            <!-- Común a los cinco menús -->
+            <p class="menu-group__common"><span class="menu-group__common-label">Postre</span> Tarta o surtido de pastelitos <span class="menu-group__sep" aria-hidden="true">·</span> Bebida hasta el postre y café incluidos</p>
+          </section>
+
+          <!-- ===== Extras ===== -->
+          <section class="menu-group" id="com-extras" role="tabpanel" aria-labelledby="com-extras-tab">
+            <div class="menu-switch" role="tablist" aria-label="Elegir bloque de extras">
+              <button type="button" class="menu-switch__tab" role="tab" id="com-extra-1-tab" aria-controls="com-extra-1">Incluido</button>
+              <button type="button" class="menu-switch__tab" role="tab" id="com-extra-2-tab" aria-controls="com-extra-2">Complementos</button>
+              <button type="button" class="menu-switch__tab" role="tab" id="com-extra-3-tab" aria-controls="com-extra-3">Canapés</button>
+              <button type="button" class="menu-switch__tab" role="tab" id="com-extra-4-tab" aria-controls="com-extra-4">Mesas</button>
+            </div>
+            <div class="extras">
+              <!-- Incluido + condiciones -->
+              <article class="extras__block" id="com-extra-1" role="tabpanel" aria-labelledby="com-extra-1-title">
+                <h3 class="extras__title" id="com-extra-1-title">Incluido en todos los menús</h3>
+                <ul class="extras__list">
+                  <li class="extras__item"><p class="extras__name">Cerveza, vino y refrescos hasta el postre</p></li>
+                  <li class="extras__item"><p class="extras__name">Café</p></li>
+                </ul>
+                <h3 class="extras__title extras__title--next">Condiciones de reserva</h3>
+                <ul class="extras__list">
+                  <li class="extras__item"><p class="extras__name">Abono del 25 % para formalizar la reserva</p></li>
+                  <li class="extras__item"><p class="extras__name">Habrá que confirmar el número exacto de comensales con una semana de antelación</p></li>
+                </ul>
+              </article>
+
+              <!-- Complementos opcionales -->
+              <article class="extras__block" id="com-extra-2" role="tabpanel" aria-labelledby="com-extra-2-title">
+                <h3 class="extras__title" id="com-extra-2-title">Complementos opcionales</h3>
+                <ul class="extras__list">
+                  <li class="extras__item">
+                    <p class="extras__name">Barra libre <span class="extras__detail">2,5 horas</span></p>
+                    <p class="extras__price">20,00 € <span class="extras__unit">/ comensal</span></p>
+                  </li>
+                  <li class="extras__item">
+                    <p class="extras__name">Botella con hielo y cajón de botellines</p>
+                    <p class="extras__price">85,00 €</p>
+                  </li>
+                  <li class="extras__item">
+                    <p class="extras__name">Combinados</p>
+                    <p class="extras__price">Simple 5,00 € · Premium 7,00 €</p>
+                  </li>
+                  <li class="extras__item">
+                    <p class="extras__name">Exclusividad de salón</p>
+                    <p class="extras__price">700,00 €</p>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Recepción -->
+              <article class="extras__block" id="com-extra-3" role="tabpanel" aria-labelledby="com-extra-3-title">
+                <h3 class="extras__title" id="com-extra-3-title">Recepción</h3>
+                <ul class="extras__list">
+                  <li class="extras__item">
+                    <p class="extras__name">Canapés y bebidas <span class="extras__detail">45 minutos</span></p>
+                    <p class="extras__price">5,00 € <span class="extras__unit">/ comensal</span></p>
+                    <p class="extras__desc">Chupito de salmorejo con jamón · Tartaleta de guacamole con anchoa · Mini tosta de chistorra · Ensaladilla de mejillón en escabeche · Chicharrón de Cádiz · Mini biscotte de paté de salmón · Mini biscotte de paté ibérico · Mini croquetas de jamón. Incluye la bebida durante la recepción.</p>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Mesas -->
+              <article class="extras__block" id="com-extra-4" role="tabpanel" aria-labelledby="com-extra-4-title">
+                <h3 class="extras__title" id="com-extra-4-title">Mesas</h3>
+                <ul class="extras__list">
+                  <li class="extras__item">
+                    <p class="extras__name">Mesa de quesos</p>
+                    <p class="extras__price">380,00 €</p>
+                    <p class="extras__desc">Queso curado Don Apolonio · Cabra Payoya · Queso al romero · Roquefort · Crema de queso camembert · Emmental · Chorizo ibérico · Salchichón ibérico. Con mini tostas, mieles, mermeladas, picos y frutas.</p>
+                  </li>
+                  <li class="extras__item">
+                    <p class="extras__name">Mesa de jamón</p>
+                    <p class="extras__price">380,00 €</p>
+                    <p class="extras__desc">Jamón ibérico cortado y emplatado</p>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Botón «Menú personalizado» · TODO: acción pendiente de definir (igual que en #menus-corporativos). -->
+        <div class="modal__actions">
+          <button type="button" class="btn btn--primary" data-accion="menu-personalizado" aria-disabled="true" aria-describedby="menu-personalizado-aviso-com">Menú personalizado</button>
+          <p class="modal__hint" id="menu-personalizado-aviso-com">Próximamente</p>
         </div>
 
         <p class="modal__note">Alérgenos disponibles bajo petición</p>
